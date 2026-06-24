@@ -28,11 +28,11 @@ st.markdown("""
 
 @st.cache_resource
 def load_model():
-    return joblib.load('/content/drive/MyDrive/Tubes Datmin_2/model_rf_tuned.pkl')
+    return joblib.load('model_rf_tuned.pkl')
 
 @st.cache_data
 def load_dataset():
-    df_raw = pd.read_csv('/content/drive/MyDrive/Tubes Datmin_2/Indonesian Salary by Year.csv')
+    df_raw = pd.read_csv('Indonesian Salary by Year.csv')
     if 'REGION' in df_raw.columns:
         df_raw['REGION'] = df_raw['REGION'].str.strip().str.lower()
         df_raw['REGION'] = df_raw['REGION'].str.replace(r'\s+', ' ', regex=True)
